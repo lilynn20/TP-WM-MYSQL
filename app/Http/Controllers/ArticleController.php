@@ -11,7 +11,13 @@ class ArticleController extends Controller
 {
     public function index()
     {
-        $articles = Article::all();
+        $query = Article::where('user_id', auth()->id());
+        
+        if (request('search')) {
+            $query->where('title', 'like', '%' . request('search') . '%');
+        }
+        
+        $articles = $query->paginate(5);
         return view('articles.index', compact('articles'));
     }
 
