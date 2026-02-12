@@ -7,4 +7,7 @@
     <li>admin@test.com / admin12345</li>
     <li>user@test.com / user12345</li>
 </ul>
+@if($article && $article->user)
+    <p>Auteur de l'article : {{ $article->user->name }}</p>
+@endif
 @endsection
