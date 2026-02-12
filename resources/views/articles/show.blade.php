@@ -3,6 +3,12 @@
 @section('content')
 <h2>{{ $article->title }}</h2>
 
+@if(session('success'))
+    <div class="alert alert-success">
+        {{ session('success') }}
+    </div>
+@endif
+
 <p><strong>Auteur:</strong> {{ $article->user->name }}</p>
 <p><strong>Créé le:</strong> {{ $article->created_at->format('d/m/Y H:i') }}</p>
 
