@@ -5,3 +5,4 @@
 <p>Vous n'avez pas la permission d'accéder à cette ressource.</p>
 <a href="{{ route('home') }}">Retour à l'accueil</a>
 @endsection
+6t
